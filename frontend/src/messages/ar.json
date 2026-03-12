@@ -1,0 +1,119 @@
+{
+  "login": {
+    "title": "نظام إدارة الألمنيوم والخشب",
+    "subtitle": "تسجيل الدخول إلى حسابك",
+    "phoneLabel": "رقم الهاتف",
+    "phonePlaceholder": "+973 XXXX XXXX",
+    "sendOtp": "إرسال رمز التحقق",
+    "otpLabel": "رمز التحقق",
+    "otpPlaceholder": "أدخل الرمز المكون من 6 أرقام",
+    "verifyOtp": "تحقق وتسجيل الدخول",
+    "backToPhone": "← تغيير الرقم",
+    "otpSent": "تم إرسال الرمز إلى {phone}",
+    "invalidOtp": "الرمز غير صالح أو منتهي الصلاحية. حاول مرة أخرى.",
+    "error": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "welcome": "مرحباً، {name}",
+    "modules": {
+      "crm": "إدارة العملاء",
+      "quotes": "عروض الأسعار",
+      "inventory": "المخزون",
+      "jobs": "أوامر العمل",
+      "workforce": "القوى العاملة",
+      "installation": "التركيب",
+      "billing": "الفواتير",
+      "documents": "المستندات",
+      "reports": "التقارير",
+      "tasks": "مدير المهام",
+      "settings": "الإعدادات"
+    }
+  },
+  "nav": {
+    "logout": "تسجيل الخروج"
+  },
+  "tasks": {
+    "title": "مدير المهام",
+    "pendingPoints": "النقاط المعلقة",
+    "newTask": "مهمة جديدة",
+    "export": "تصدير",
+    "noTasks": "لا توجد مهام",
+    "loading": "جار تحميل المهام...",
+    "columns": {
+      "si": "الرقم",
+      "project": "المشروع / القسم",
+      "startDate": "تاريخ البدء",
+      "description": "وصف المهمة",
+      "purpose": "الغرض",
+      "assignedBy": "أسند بواسطة",
+      "status": "الحالة",
+      "priority": "الأولوية",
+      "endDate": "تاريخ الانتهاء",
+      "remarks": "ملاحظات"
+    },
+    "status": {
+      "pending": "معلق",
+      "in_progress": "قيد التنفيذ",
+      "done": "منجز",
+      "overdue": "متأخر"
+    },
+    "priority": {
+      "urgent": "عاجل",
+      "high": "مرتفع",
+      "medium": "متوسط",
+      "low": "منخفض"
+    },
+    "filters": {
+      "allStatuses": "جميع الحالات",
+      "allPriorities": "جميع الأولويات",
+      "allAssignees": "جميع المنتسبين",
+      "search": "بحث في المهام...",
+      "fromDate": "من",
+      "toDate": "إلى",
+      "clear": "مسح الفلاتر"
+    },
+    "form": {
+      "createTitle": "مهمة جديدة",
+      "editTitle": "تعديل المهمة",
+      "projectDivision": "المشروع / القسم",
+      "taskTitle": "وصف المهمة / جدول الأعمال",
+      "purpose": "الغرض",
+      "assignedBy": "أسند بواسطة",
+      "assignees": "المنتسبون",
+      "priority": "الأولوية",
+      "status": "الحالة",
+      "startDate": "تاريخ البدء",
+      "dueDate": "تاريخ الاستحقاق",
+      "reminders": "التذكيرات",
+      "addReminder": "إضافة تذكير",
+      "reminderDate": "تاريخ ووقت التذكير",
+      "reminderChannel": "القناة",
+      "category": "التصنيف",
+      "remarks": "ملاحظات",
+      "attachments": "المرفقات",
+      "save": "حفظ المهمة",
+      "cancel": "إلغاء",
+      "saving": "جار الحفظ...",
+      "created": "تم إنشاء المهمة بنجاح",
+      "updated": "تم تحديث المهمة بنجاح"
+    },
+    "detail": {
+      "editButton": "تعديل",
+      "changeStatus": "تغيير الحالة",
+      "deleteButton": "حذف",
+      "confirmDelete": "هل أنت متأكد من حذف هذه المهمة؟",
+      "comments": "التعليقات",
+      "noComments": "لا توجد تعليقات بعد",
+      "addComment": "أضف تعليقاً...",
+      "postComment": "نشر",
+      "reminders": "التذكيرات",
+      "noReminders": "لم يتم تعيين تذكيرات",
+      "sent": "أُرسل",
+      "pending": "معلق",
+      "assignees": "المنتسبون",
+      "createdBy": "أنشئ بواسطة",
+      "createdAt": "تاريخ الإنشاء"
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "login": {
+    "title": "AluminiumWood ERP",
+    "subtitle": "Sign in to your account",
+    "phoneLabel": "Phone Number",
+    "phonePlaceholder": "+973 XXXX XXXX",
+    "sendOtp": "Send OTP",
+    "otpLabel": "One-Time Password",
+    "otpPlaceholder": "Enter 6-digit code",
+    "verifyOtp": "Verify & Sign In",
+    "backToPhone": "← Change number",
+    "otpSent": "OTP sent to {phone}",
+    "invalidOtp": "Invalid or expired OTP. Please try again.",
+    "error": "Something went wrong. Please try again."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back, {name}",
+    "modules": {
+      "crm": "CRM & Leads",
+      "quotes": "Quotations",
+      "inventory": "Inventory",
+      "jobs": "Job Orders",
+      "workforce": "Workforce",
+      "installation": "Installation",
+      "billing": "Billing",
+      "documents": "Documents",
+      "reports": "Reports",
+      "tasks": "Task Manager",
+      "settings": "Settings"
+    }
+  },
+  "nav": {
+    "logout": "Sign out"
+  },
+  "tasks": {
+    "title": "Task Manager",
+    "pendingPoints": "Pending Points",
+    "newTask": "New Task",
+    "export": "Export",
+    "noTasks": "No tasks found",
+    "loading": "Loading tasks...",
+    "columns": {
+      "si": "SI No",
+      "project": "Project / Division",
+      "startDate": "Start Date",
+      "description": "Task Description",
+      "purpose": "Purpose",
+      "assignedBy": "Assigned By",
+      "status": "Status",
+      "priority": "Priority",
+      "endDate": "End Date",
+      "remarks": "Remarks"
+    },
+    "status": {
+      "pending": "Pending",
+      "in_progress": "In Progress",
+      "done": "Done",
+      "overdue": "Overdue"
+    },
+    "priority": {
+      "urgent": "Urgent",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "filters": {
+      "allStatuses": "All Statuses",
+      "allPriorities": "All Priorities",
+      "allAssignees": "All Assignees",
+      "search": "Search tasks...",
+      "fromDate": "From",
+      "toDate": "To",
+      "clear": "Clear filters"
+    },
+    "form": {
+      "createTitle": "New Task",
+      "editTitle": "Edit Task",
+      "projectDivision": "Project / Division",
+      "taskTitle": "Task Description / Agenda",
+      "purpose": "Purpose",
+      "assignedBy": "Assigned By",
+      "assignees": "Assignee(s)",
+      "priority": "Priority",
+      "status": "Status",
+      "startDate": "Start Date",
+      "dueDate": "Due Date",
+      "reminders": "Reminders",
+      "addReminder": "Add Reminder",
+      "reminderDate": "Reminder Date & Time",
+      "reminderChannel": "Channel",
+      "category": "Category",
+      "remarks": "Remarks",
+      "attachments": "Attachments",
+      "save": "Save Task",
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "created": "Task created successfully",
+      "updated": "Task updated successfully"
+    },
+    "detail": {
+      "editButton": "Edit",
+      "changeStatus": "Change Status",
+      "deleteButton": "Delete",
+      "confirmDelete": "Are you sure you want to delete this task?",
+      "comments": "Comments",
+      "noComments": "No comments yet",
+      "addComment": "Add a comment...",
+      "postComment": "Post",
+      "reminders": "Reminders",
+      "noReminders": "No reminders set",
+      "sent": "Sent",
+      "pending": "Pending",
+      "assignees": "Assignees",
+      "createdBy": "Created by",
+      "createdAt": "Created"
+    }
+  }
+}
