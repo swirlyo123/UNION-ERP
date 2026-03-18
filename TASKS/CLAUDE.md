@@ -1,28 +1,46 @@
-# AluminiumWood ERP — CLAUDE.md
+# AluminiumWorks ERP — CLAUDE.md
 
-## WHY — Project Purpose
-This is a production ERP system for an aluminium and wood fabrication business in Bahrain.
-It manages the full business lifecycle: leads → quotes → production → installation → invoicing → reporting.
-Built by Unfold Creative Studio. This is NOT a prototype — it will run a real business with real data.
+## WHO
+Client: Union World Aluminium (UWA), Bahrain
+Built by: Unfold Creative Studio
+This is a production system — real business, real data, not a prototype.
 
-## WHAT — System Overview
-An 11-module ERP covering:
-1. CRM & Enquiry Management
-2. Quotation & Cost Estimator
-3. Inventory & Material Flow
-4. Job Order & Production Tracking
-5. Workforce Management
-6. Installation & Site Management
-7. Billing, Payments & Accounting
-8. Document Management & Legal
-9. Dashboard & Reporting
-10. User Access & Security
-11. Client Portal (optional add-on)
+## WHY
+UWA manually creates quotations, calculates material requirements, and 
+tracks inventory using Google Sheets. This system replaces that with an 
+internal ERP starting with quotation and BOM, expanding to full business 
+lifecycle management.
 
-Full feature specs → see `docs/modules/`
-Database schema → see `docs/database-schema.md`
-API contracts → see `docs/api-contracts.md`
-Business rules → see `docs/business-rules.md`
+## WHAT — Full ERP Scope (build in phases)
+1. Quotation & Cost Estimator         ← PHASE 1 — BUILD THIS FIRST
+2. Inventory & Material Flow          ← PHASE 1 — BUILD THIS FIRST
+3. CRM & Enquiry Management           ← Phase 2
+4. Job Order & Production Tracking    ← Phase 2
+5. Workforce Management               ← Phase 3
+6. Installation & Site Management     ← Phase 3
+7. Billing, Payments & Accounting     ← Phase 3
+8. Document Management & Legal        ← Phase 3
+9. Dashboard & Reporting              ← Phase 4
+10. User Access & Security            ← Phase 4
+11. Client Portal                     ← Phase 5
+
+## PHASE 1 SCOPE — What we are building now
+- Window/door template creation (type + dimensions)
+- Auto-calculation of materials (aluminum profiles, glass, 
+  accessories, consumables) from templates
+- Project creation (client, villa count, villa types)
+- BOM generation per project
+- Client-facing quotation PDF (matching UWA format exactly)
+- Internal cost estimation sheet (with margins, labour, overheads)
+- Basic inventory tracking (stock levels, what needs ordering)
+
+## REFERENCE FILES
+All source data is in /reference_hub.
+Every decision about material codes, rates, villa types, window/door 
+types, quotation format, and cost structure must come from these files.
+Never invent or assume data not found in reference_hub.
+Before building any feature, read SYSTEM_ANALYSIS.md and 
+DATA_MODEL_PROPOSAL.md — these are the source of truth.
 
 ## HOW — Tech Stack
 
@@ -30,72 +48,99 @@ Business rules → see `docs/business-rules.md`
 |------------|-----------------------------------|
 | Frontend   | React + Next.js (App Router)      |
 | Backend    | Node.js + Express (REST API)      |
-| Mobile     | Flutter (Android/iOS)             |
 | Database   | PostgreSQL                        |
-| Hosting    | AWS / DigitalOcean                |
-| APIs       | WhatsApp API, Google Maps, SMS    |
-| Auth       | JWT + OTP (role-based)            |
+| Hosting    | Railway.app (Phase 1)             |
+| PDF        | Puppeteer (HTML to PDF)           |
+| Auth       | JWT + role-based                  |
 | Storage    | S3-compatible (docs, photos)      |
-| Queue      | BullMQ (automations/reminders)    |
+| Queue      | BullMQ (future automations)       |
 
 ## Monorepo Structure
 ```
 /frontend          Next.js web app
 /backend           Node.js REST API
-/mobile            Flutter app (phase 2)
-/shared            Types, validators, constants (shared)
-/docs              Architecture, specs, schema docs
-/.claude/commands  Custom Claude Code slash commands
+/reference_hub     All client-provided source files (READ ONLY)
+/docs              Architecture, specs, schema
+  /docs/modules/           Module specs
+  /docs/database-schema.md
+  /docs/api-contracts.md
+  /docs/business-rules.md
+/.claude/commands  Custom slash commands
 ```
 
 ## Coding Rules — ALWAYS FOLLOW
-- Use TypeScript everywhere (strict mode)
-- Frontend: functional components + hooks only, no class components
-- Backend: async/await, never raw callbacks
-- All DB queries go through the repository layer — NO raw SQL in controllers
-- Every API route must have input validation (Zod)
-- Every module must have a corresponding test file
-- Never hardcode secrets — use `.env` and reference `docs/env-setup.md`
-- Dates: always store as UTC, display as local (Bahrain = UTC+3)
-- Currency: Bahraini Dinar (BHD) stored as integers (fils), displayed as formatted BHD
-- All user-facing strings must support Arabic + English (i18n via `next-intl`)
+- TypeScript everywhere, strict mode
+- Frontend: functional components + hooks only
+- Backend: async/await only, no callbacks
+- All DB queries through repository layer — no raw SQL in controllers
+- Every API route must have Zod input validation
+- Every module must have a test file
+- Never hardcode secrets — use .env
+- Dates: store UTC, display Bahrain time (UTC+3)
+- Currency: Bahraini Dinar (BHD), store as integers (fils)
+- Never use `any` in TypeScript — use `unknown` if truly needed
 
 ## Commands
 ```bash
 # Frontend
-cd frontend && npm run dev       # Start dev server
-cd frontend && npm run build     # Production build
-cd frontend && npm run typecheck # TypeScript check
-cd frontend && npm run test      # Run tests
+cd frontend && npm run dev
+cd frontend && npm run build
+cd frontend && npm run typecheck
+cd frontend && npm run test
 
 # Backend
-cd backend && npm run dev        # Start API server (nodemon)
-cd backend && npm run build      # Compile TypeScript
-cd backend && npm run test       # Jest tests
-cd backend && npm run migrate    # Run DB migrations
-cd backend && npm run seed       # Seed dev data
+cd backend && npm run dev
+cd backend && npm run build
+cd backend && npm run test
+cd backend && npm run migrate
+cd backend && npm run seed
 
 # Full stack
-docker-compose up                # Spin up everything locally
+docker-compose up
 ```
 
-## Git Workflow
-- `main` = production only, protected
-- `develop` = integration branch
-- Feature branches: `feature/module-name-short-description`
-- NEVER commit directly to main or develop
-- Always create a branch before starting a feature
+## Rules for Claude
+1. Read reference_hub files before writing any code
+2. Never assume data — flag gaps explicitly
+3. Never hardcode values that belong in DB or config
+4. Always document what was found vs what was assumed
+5. If reference files contradict, flag it and ask before proceeding
+6. Check SYSTEM_ANALYSIS.md and DATA_MODEL_PROPOSAL.md before 
+   building any feature
+7. Do not generate migrations manually — use migrate:create
+8. Do not skip Zod validation on any API input
+9. Do not create new DB tables without updating database-schema.md
+10. Do not write business logic in React components
+```
 
-## Key Decisions Already Made
-- PostgreSQL chosen over MySQL for JSONB support (product configs) and better full-text search
-- BullMQ for job queues (WhatsApp reminders, alerts) — NOT cron jobs
-- Next.js App Router (not Pages Router)
-- Multi-tenant NOT required — single business, single DB
-- Arabic is RTL — frontend must use `dir="rtl"` when language = Arabic
+---
 
-## What Claude Should NOT Do
-- Do not generate migrations manually — use `npm run migrate:create name`
-- Do not skip Zod validation on any API input
-- Do not create new DB tables without updating `docs/database-schema.md`
-- Do not write business logic in React components — keep it in hooks or API
-- Do not use `any` type in TypeScript — use `unknown` if truly unknown
+**Now run this prompt in Claude Code as Step 2:**
+```
+Read CLAUDE.md first to understand the full project context.
+
+Then open /reference_hub and read EVERY file in it carefully, one by one.
+Extract and document the following:
+
+1. All aluminum profile codes — code, description, weight/m, 
+   bar length, local supplier rate, Balexco rate
+2. All accessory items — code, description, unit, rate, 
+   qty per villa type where specified
+3. All window types (W-01 to W-10+) — description, 
+   configuration, glass type, locations where used
+4. All door types (D-04 to D-14) — description, 
+   configuration, glass type, locations where used
+5. All villa types (D1, D2, D3) — full list of 
+   windows and doors in each villa with dimensions
+6. Quotation format — every section, field, 
+   calculation, and formula used
+7. Cost estimation structure — every line item, 
+   percentage, and calculation logic
+8. Labour cost structure — designations, rates, 
+   how total labour is calculated
+9. Installation tracking structure — statuses, 
+   fields, how progress is recorded
+
+Output as /docs/SYSTEM_ANALYSIS.md
+Do NOT write any code.
+Flag every unclear, missing, or contradictory piece of data.

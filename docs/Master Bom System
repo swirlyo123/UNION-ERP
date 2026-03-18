@@ -1,0 +1,197 @@
+# 🧠 MASTER BOM + INVENTORY SYSTEM (ALUMINIUM ERP)
+
+---
+
+# 1. PURPOSE
+
+This file acts as the **single source of truth** for:
+
+* Materials (Aluminium, Accessories, Glass)
+* BOM (Bill of Materials per villa)
+* System logic
+* Data structure for ERP
+
+---
+
+# 2. SYSTEM OVERVIEW
+
+Flow:
+
+Villa Type (D1 / D2 / D3)
+→ Fetch BOM
+→ Multiply by Quantity
+→ Check Inventory
+→ Generate Cost
+
+---
+
+# 3. MATERIAL MASTER
+
+## Fields:
+
+* code
+* name
+* category (aluminium / accessory / glass)
+* unit (m / pcs / m2)
+* rate
+* stock_qty
+
+---
+
+## Example Materials
+
+### Aluminium
+
+* E1201 → L FRAME → unit: m
+* E1200 → L FRAME → unit: m
+* E1208 → DOOR FRAME → unit: m
+
+### Accessories
+
+* HINGE
+* HANDLE
+* LOCK
+* ROLLER
+* SCREW
+* GASKET
+
+### Glass
+
+* GL1 → unit: m2
+* GL2 → unit: m2
+
+---
+
+# 4. BOM (PER VILLA)
+
+## Structure:
+
+* villa_type
+* material_code
+* quantity_per_villa
+
+---
+
+## D1 SAMPLE BOM
+
+### Aluminium
+
+* E1201 → 39
+* E1200 → 64
+* E1208 → 68
+* E1222 → 18
+* E1224 → 19
+* E1230 → 15
+
+### Accessories
+
+* Hinges → 114
+* Handles → 22
+* Locks → 18
+* Rollers → 9
+* Screws → 7000
+
+### Glass
+
+* GL1 → 36.1 m2
+* GL2 → 1.9 m2
+
+---
+
+## D2 SAMPLE BOM
+
+* E1201 → 39
+* E1200 → 64
+* GL1 → 36.1 m2
+* GL2 → 1.9 m2
+
+---
+
+## D3 SAMPLE BOM
+
+* E1201 → 34
+* E1200 → 59
+* GL1 → 38.3 m2
+* GL2 → 1.9 m2
+
+---
+
+# 5. CALCULATION ENGINE
+
+## Input:
+
+* villa_type
+* quantity
+
+## Logic:
+
+For each material:
+TOTAL_QTY = quantity_per_villa × quantity
+
+---
+
+## Example
+
+Input:
+
+* D1
+* 10 villas
+
+Output:
+
+* E1201 → 390
+* Glass → 361 m2
+
+---
+
+# 6. INVENTORY LOGIC
+
+## On Calculation:
+
+* Check stock
+* If stock < required → flag shortage
+
+## On Production:
+
+* Deduct materials
+
+---
+
+# 7. COSTING LOGIC
+
+Material Cost = TOTAL_QTY × RATE
+
+Total Project Cost = Sum of all materials
+
+---
+
+# 8. FUTURE EXTENSIONS
+
+* Template-based BOM (W-01 etc.)
+* Dimension-based calculation
+* Labour costing
+* Vendor mapping
+* Purchase automation
+
+---
+
+# 9. KEY INSIGHT
+
+This system is:
+
+* Data-driven (not formula dependent)
+* Scalable
+* ERP-ready
+
+---
+
+# 10. STATUS
+
+✅ Material Data → COMPLETE
+✅ BOM Data → COMPLETE
+⏳ Inventory → TO BUILD
+⏳ Engine → TO BUILD
+
+---
+
+# END

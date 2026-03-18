@@ -40,3 +40,14 @@ coverage/
 
 # Docker
 .dockerignore
+
+# Shared package compiled output (generated files)
+shared/src/**/*.js
+shared/src/**/*.js.map
+shared/src/**/*.d.ts
+shared/src/**/*.d.ts.map
+
+# Reference docs / screenshots (local only)
+reference_hub/
+bugs ss/
+work_plan_module_wireframe.html

@@ -27,6 +27,9 @@
       "documents": "Documents",
       "reports": "Reports",
       "tasks": "Task Manager",
+      "work-plans": "Work Plans",
+      "projects": "Project Quotes",
+      "items": "Item Library",
       "settings": "Settings"
     }
   },

@@ -91,4 +91,42 @@ router.post(
   },
 );
 
+// POST /auth/login — dev-only direct login (no OTP)
+router.post(
+  '/login',
+  async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const { phone } = req.body as { phone?: string };
+      if (!phone) {
+        res.status(400).json({ error: 'phone is required' });
+        return;
+      }
+
+      const user = await userRepository.findByPhone(phone);
+      if (!user) {
+        res.status(400).json({ error: 'Phone number not registered' });
+        return;
+      }
+
+      const payload = { userId: user.id, role: user.role, phone: user.phone };
+      const accessToken = jwt.sign(payload, env.JWT_SECRET, {
+        expiresIn: env.JWT_EXPIRES_IN as jwt.SignOptions['expiresIn'],
+      });
+
+      res.status(200).json({
+        accessToken,
+        user: {
+          id: user.id,
+          name: user.name,
+          phone: user.phone,
+          role: user.role,
+          language_pref: user.language_pref,
+        },
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
 export default router;
